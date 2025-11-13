@@ -1,0 +1,43 @@
+[project]
+name = "research-poc"
+version = "0.1.0"
+description = "Alignment testing framework for models finetuned with Tinker, evaluated using Petri"
+requires-python = ">=3.12"
+dependencies = [
+    # Core dependencies - update with actual repository URLs
+    # "petri @ git+https://github.com/anthropics/petri.git",
+    # "tinker @ git+https://github.com/anthropics/tinker.git",
+    # Common ML/data dependencies
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0",
+    "click>=8.0.0", # For CLI tools
+    "tinker>=0.3.0",
+    "petri",
+    "python-dotenv>=1.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.uv.sources]
+petri = { git = "https://github.com/safety-research/petri" }
